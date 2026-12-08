@@ -39,3 +39,13 @@ jobs:
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # The Pages artifact can take a short time to appear in GitHub's artifact index.
+      # Retry once after a delay if the first deployment cannot find it.
+      - name: Wait before retrying deployment
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - name: Retry website publication
+        id: retry_deployment
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
