@@ -1,9 +1,42 @@
 [
-  {"file": "001 Sexta-Feira.png", "number": "001", "title": "001 Sexta-Feira"},
-  {"file": "002 Jogo Novo.png", "number": "002", "title": "002 Jogo Novo"},
-  {"file": "003 Indicação.png", "number": "003", "title": "003 Indicação"},
-  {"file": "004 Arriscar.png", "number": "004", "title": "004 Arriscar"},
-  {"file": "005 Revista.png", "number": "005", "title": "005 Revista"},
-  {"file": "006 Caderno.png", "number": "006", "title": "006 Caderno"},
-  {"file": "007 Sorte.png", "number": "007", "title": "007 Sorte"}
+  {
+    "file": "001 Sexta-Feira.png",
+    "number": "001",
+    "title": "001 Sexta-Feira"
+  },
+  {
+    "file": "002 Jogo Novo.png",
+    "number": "002",
+    "title": "002 Jogo Novo"
+  },
+  {
+    "file": "003 Indicação.png",
+    "number": "003",
+    "title": "003 Indicação"
+  },
+  {
+    "file": "004 Arriscar.png",
+    "number": "004",
+    "title": "004 Arriscar"
+  },
+  {
+    "file": "005 Revista.png",
+    "number": "005",
+    "title": "005 Revista"
+  },
+  {
+    "file": "006 Caderno.png",
+    "number": "006",
+    "title": "006 Caderno"
+  },
+  {
+    "file": "007 Sorte.png",
+    "number": "007",
+    "title": "007 Sorte"
+  },
+  {
+    "file": "008 Devolução.png",
+    "number": "008",
+    "title": "008 Devolução"
+  }
 ]
