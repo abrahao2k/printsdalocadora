@@ -151,16 +151,21 @@
           stories = entries.map(entry => storyFromName(entry.file)).filter(Boolean);
           if (!stories.length) throw new Error('catalog has no comics');
           const requested = new URLSearchParams(location.search).get('tirinha');
-          const selected = stories.find(s => s.file === requested) || [...stories].sort((a,b)=>a.sort-b.sort)[0];
+          const selected = stories.find(s => s.file === requested) || [...stories].sort((a,b)=>b.sort-a.sort || b.title.localeCompare(a.title,'pt-BR'))[0];
           await show(selected);
         } catch {
           status.innerHTML = 'Nao foi possivel carregar <code>imagens/catalogo.json</code>. Antes de publicar, execute <code>gerar-catalogo.ps1</code> na pasta do projeto e envie o site junto com a pasta <code>imagens/</code>.';
         }
       }
-      sortOptions.addEventListener('click', event => {
+      sortOptions.addEventListener('click', async event => {
         const link = event.target.closest('a[data-order]'); if (!link) return;
         event.preventDefault(); newestFirst = link.dataset.order === 'newest';
-        if (stories.length) { const selected = new URLSearchParams(location.search).get('tirinha'); renderList(stories.find(s=>s.file===selected) || stories[0]); }
+        if (stories.length) {
+          const selected = [...stories].sort((a,b) => newestFirst
+            ? b.sort-a.sort || b.title.localeCompare(a.title,'pt-BR')
+            : a.sort-b.sort || a.title.localeCompare(b.title,'pt-BR'))[0];
+          await show(selected);
+        }
       });      chapters.addEventListener('click', async event => {
         const link = event.target.closest('a'); if (!link) return; event.preventDefault();
         const file = new URL(link.href).searchParams.get('tirinha'); const story = stories.find(s=>s.file===file); if(story) { await show(story); window.scrollTo({top:0,behavior:'smooth'}); }
