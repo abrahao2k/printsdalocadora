@@ -19,7 +19,9 @@
     .sidebar.left { border-right:1px solid var(--line); }
     .sidebar.right { border-left:1px solid var(--line); }
     .side-title { margin:0 0 8px; font-weight:650; }
-    .sort { color:var(--muted); font-size:13px; }
+    .sort-options { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:13px; }
+    .sort-choice { color:var(--muted); }
+    .sort-choice[aria-current="true"] { color:var(--ink); font-weight:700; }
     .chapters { margin-top:26px; display:flex; flex-wrap:wrap; gap:4px 0; }
     .chapter-item { white-space:nowrap; }
     .chapter-item:not(:last-child)::after { content:" - "; color:#aaa; white-space:pre; }
@@ -65,7 +67,10 @@
       <aside class="sidebar left" aria-label="Navegação das tirinhas">
         <section class="sidebar-section">
           <h2 class="side-title">Capítulos</h2>
-          <a class="sort" id="sort-link" href="#">Mais recente primeiro</a>
+          <nav class="sort-options" id="sort-options" aria-label="Ordenar capítulos">
+            <a class="sort-choice" data-order="newest" href="#chapters">Mais recente primeiro</a>
+            <a class="sort-choice" data-order="oldest" href="#chapters">Mais antigo primeiro</a>
+          </nav>
           <nav class="chapters" id="chapters" aria-label="Capítulos"></nav>
         </section>
       </aside>
@@ -91,7 +96,7 @@
       const main = document.querySelector('#main');
       const status = document.querySelector('#status');
       const chapters = document.querySelector('#chapters');
-      const sortLink = document.querySelector('#sort-link');
+      const sortOptions = document.querySelector('#sort-options');
       let stories = [];
       let newestFirst = true;
 
@@ -112,9 +117,10 @@
           if (story.file === selected.file) link.setAttribute('aria-current','page');
           item.append(link); chapters.append(item);
         });
-        sortLink.textContent = newestFirst ? 'Mais recente primeiro' : 'Mais antigo primeiro';
-        sortLink.setAttribute('aria-label', 'Ordenação atual: ' + sortLink.textContent + '. Clique para inverter.');
-      }
+        sortOptions.querySelectorAll('[data-order]').forEach(link => {
+          if ((link.dataset.order === 'newest') === newestFirst) link.setAttribute('aria-current','true');
+          else link.removeAttribute('aria-current');
+        });      }
 
       async function show(story) {
         const previous = stories.filter(item => item.sort < story.sort).sort((a,b) => b.sort-a.sort)[0] || null;
@@ -151,8 +157,11 @@
           status.innerHTML = 'Nao foi possivel carregar <code>imagens/catalogo.json</code>. Antes de publicar, execute <code>gerar-catalogo.ps1</code> na pasta do projeto e envie o site junto com a pasta <code>imagens/</code>.';
         }
       }
-      sortLink.addEventListener('click', event => { event.preventDefault(); newestFirst = !newestFirst; if(stories.length) { const selected = new URLSearchParams(location.search).get('tirinha'); renderList(stories.find(s=>s.file===selected) || stories[0]); } });
-      chapters.addEventListener('click', async event => {
+      sortOptions.addEventListener('click', event => {
+        const link = event.target.closest('a[data-order]'); if (!link) return;
+        event.preventDefault(); newestFirst = link.dataset.order === 'newest';
+        if (stories.length) { const selected = new URLSearchParams(location.search).get('tirinha'); renderList(stories.find(s=>s.file===selected) || stories[0]); }
+      });      chapters.addEventListener('click', async event => {
         const link = event.target.closest('a'); if (!link) return; event.preventDefault();
         const file = new URL(link.href).searchParams.get('tirinha'); const story = stories.find(s=>s.file===file); if(story) { await show(story); window.scrollTo({top:0,behavior:'smooth'}); }
       });
@@ -165,6 +174,7 @@
   </script>
 </body>
 </html>
+
 
 
 
