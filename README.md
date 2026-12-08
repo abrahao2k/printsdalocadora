@@ -1,11 +1,10 @@
-Warning: fs was declared with const; use let for reassignable variables.
 # Prints da Locadora
 
 Site estatico de tirinhas, publicado pelo GitHub Pages.
 
 ## Configuracao inicial
 
-1. Crie um repositorio publico no GitHub e envie todos os arquivos e pastas deste projeto.
+1. Envie todos os arquivos e pastas deste projeto para um repositorio publico.
 2. No repositorio, acesse **Settings > Pages**.
 3. Em **Build and deployment**, escolha **GitHub Actions**.
 4. Aguarde a execucao de **Publish site to GitHub Pages** na aba **Actions**. O endereco publicado aparecera em **Settings > Pages**.
