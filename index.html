@@ -28,6 +28,9 @@
     .chapter-item[aria-current="page"] { font-weight:700; }
     .sidebar-section + .sidebar-section { margin-top:26px; }
     .sidebar p { margin:0; color:#626262; }
+    .share-links { display:flex; flex-wrap:wrap; gap:6px 12px; }
+    .share-links button { padding:0; border:0; background:transparent; color:var(--link); font:inherit; cursor:pointer; }
+    .share-note { margin-top:8px !important; font-size:12px; }
     .content { min-width:0; padding:8px clamp(14px,3vw,38px) 0; }
     .story-title { margin:0 0 18px; font-size:20px; line-height:1.3; font-weight:700; }
     .reader { display:grid; grid-template-columns:minmax(58px,1fr) minmax(0,760px) minmax(58px,1fr); align-items:end; gap:12px; }
@@ -88,6 +91,19 @@
           <h2 class="side-title">Sobre</h2>
           <p>Criado por Abrahão Lopes</p>
           <!-- Adicione aqui informações de contato e apresentação. -->
+        </section>
+        <section class="sidebar-section">
+          <h2 class="side-title">Compartilhar</h2>
+          <nav class="share-links" aria-label="Compartilhar o site">
+            <a href="https://wa.me/?text=https%3A%2F%2Fabrahao2k.github.io%2Fprintsdalocadora%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://t.me/share/url?url=https%3A%2F%2Fabrahao2k.github.io%2Fprintsdalocadora%2F" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <button type="button" id="share-instagram">Instagram</button>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fabrahao2k.github.io%2Fprintsdalocadora%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fabrahao2k.github.io%2Fprintsdalocadora%2F" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="mailto:?subject=Prints%20da%20Locadora&body=https%3A%2F%2Fabrahao2k.github.io%2Fprintsdalocadora%2F">E-mail</a>
+            <button type="button" id="copy-site-link">Copiar link</button>
+          </nav>
+          <p class="share-note" id="share-note" aria-live="polite" hidden></p>
         </section>
       </aside>
     </div>
@@ -177,6 +193,39 @@
         const file = new URL(link.href).searchParams.get('tirinha'); const story = stories.find(s=>s.file===file); if(story) { await show(story); window.scrollTo({top:0,behavior:'smooth'}); }
       });
       init();
+    })();
+  </script>
+  <script>
+    (() => {
+      const homeUrl = 'https://abrahao2k.github.io/printsdalocadora/';
+      const note = document.querySelector('#share-note');
+      const showNote = message => { note.textContent = message; note.hidden = false; };
+
+      document.querySelector('#share-instagram').addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Prints da Locadora', url: homeUrl });
+          } catch (error) {
+            if (error.name !== 'AbortError') showNote('Não foi possível abrir o menu de compartilhamento.');
+          }
+        } else {
+          try {
+            await navigator.clipboard.writeText(homeUrl);
+            showNote('Link copiado. Você pode colá-lo no Instagram.');
+          } catch {
+            showNote(homeUrl);
+          }
+        }
+      });
+
+      document.querySelector('#copy-site-link').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(homeUrl);
+          showNote('Link copiado.');
+        } catch {
+          showNote(homeUrl);
+        }
+      });
     })();
   </script>
 </body>
